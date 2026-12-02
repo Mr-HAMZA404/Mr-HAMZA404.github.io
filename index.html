@@ -2,12 +2,470 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Hamza Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstaSpace</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fafafa;
+    color: #171717;
+    font-family: Arial, sans-serif;
+}
+
+.wrap {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 220px 600px 230px;
+    gap: 28px;
+    padding: 20px;
+}
+
+.side {
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    border-right: 1px solid #ddd;
+    padding: 15px 8px;
+}
+
+.brand {
+    font: bold 30px Georgia;
+    margin: 12px 8px 35px;
+}
+
+.nav {
+    display: block;
+    padding: 13px 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    color: #171717;
+    text-decoration: none;
+}
+
+.nav:hover {
+    background: #eee;
+}
+
+.stories {
+    display: flex;
+    gap: 16px;
+    overflow: auto;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.story {
+    flex: 0 0 62px;
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+}
+
+.story img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    padding: 3px;
+    border: 2px solid #d62976;
+}
+
+.post {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+}
+
+.head img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.muted {
+    color: #888;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.actions {
+    padding: 10px 13px 4px;
+    display: flex;
+    gap: 15px;
+}
+
+.actions button {
+    border: 0;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.actions .save {
+    margin-left: auto;
+}
+
+.liked {
+    color: #e1306c;
+}
+
+.body {
+    padding: 0 13px 12px;
+    font-size: 14px;
+}
+
+.count {
+    font-weight: bold;
+    margin: 4px 0 7px;
+}
+
+.comment {
+    display: flex;
+    border-top: 1px solid #eee;
+    padding: 10px;
+    gap: 8px;
+}
+
+.comment input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+}
+
+.comment button,
+.follow {
+    border: 0;
+    background: none;
+    color: #168ac4;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.right {
+    padding-top: 25px;
+}
+
+.suggest {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 16px 0;
+    font-size: 13px;
+}
+
+.suggest img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.suggest span {
+    flex: 1;
+}
+
+.mobile {
+    display: none;
+}
+
+@media(max-width: 900px) {
+    .wrap {
+        grid-template-columns: 65px minmax(0, 600px);
+        justify-content: center;
+    }
+
+    .side {
+        padding: 10px 3px;
+    }
+
+    .right {
+        display: none;
+    }
+}
+
+@media(max-width: 620px) {
+    .wrap {
+        display: block;
+        padding: 0 0 55px;
+    }
+
+    .side {
+        display: none;
+    }
+
+    .mobile {
+        display: flex;
+        position: sticky;
+        top: 0;
+        background: white;
+        padding: 13px;
+        border-bottom: 1px solid #ddd;
+        justify-content: space-between;
+        z-index: 2;
+    }
+
+    .mobile strong {
+        font: bold 25px Georgia;
+    }
+
+    .stories,
+    .post {
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>Welcome to Hamza's Website</h1>
-    <h2>Network and Systems</h2>
-    <p>Student | IT Infrastructure</p>
+
+<div class="mobile">
+    <strong>InstaSpace</strong>
+    <span>♡　✉</span>
+</div>
+
+<div class="wrap">
+
+<aside class="side">
+    <div class="brand">InstaSpace</div>
+
+    <a class="nav" href="#">⌂ Home</a>
+    <a class="nav" href="#">⌕ Search</a>
+    <a class="nav" href="#">▧ Explore</a>
+    <a class="nav" href="#">▶ Reels</a>
+    <a class="nav" href="#">✉ Messages</a>
+    <a class="nav" href="#">♡ Notifications</a>
+    <a class="nav" href="#">＋ Create</a>
+    <a class="nav" href="#">◉ Profile</a>
+</aside>
+
+<main class="feed">
+
+<div class="stories">
+
+<div class="story">
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100">
+<div>Your story</div>
+</div>
+
+<div class="story">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100">
+<div>sara.jpg</div>
+</div>
+
+<div class="story">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100">
+<div>yassine</div>
+</div>
+
+<div class="story">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100">
+<div>meryem</div>
+</div>
+
+</div>
+
+<article class="post">
+
+<div class="head">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100">
+<div>
+<b>sara.jpg</b>
+<div class="muted">Marrakech, Morocco</div>
+</div>
+</div>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900">
+
+<div class="actions">
+<button class="like">♡</button>
+<button class="focus">▢</button>
+<button>➤</button>
+<button class="save">♧</button>
+</div>
+
+<div class="body">
+<div class="count">
+<span class="number">1,248</span> likes
+</div>
+
+<b>sara.jpg</b>
+A little escape into nature 🌿
+
+<div class="muted comments">
+View all 32 comments
+</div>
+</div>
+
+<form class="comment">
+<input placeholder="Add a comment...">
+<button>Post</button>
+</form>
+
+</article>
+
+<article class="post">
+
+<div class="head">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100">
+<div>
+<b>yassine.travels</b>
+<div class="muted">Atlas Mountains</div>
+</div>
+</div>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900">
+
+<div class="actions">
+<button class="like">♡</button>
+<button class="focus">▢</button>
+<button>➤</button>
+<button class="save">♧</button>
+</div>
+
+<div class="body">
+<div class="count">
+<span class="number">864</span> likes
+</div>
+
+<b>yassine.travels</b>
+Weekend views from the mountains 🏔️
+
+<div class="muted comments">
+View all 18 comments
+</div>
+</div>
+
+<form class="comment">
+<input placeholder="Add a comment...">
+<button>Post</button>
+</form>
+
+</article>
+
+</main>
+
+<aside class="right">
+<h3>Suggestions for you</h3>
+
+<div class="suggest">
+<img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100">
+<span><b>lina.design</b></span>
+<button class="follow">Follow</button>
+</div>
+
+<div class="suggest">
+<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100">
+<span><b>amine.dev</b></span>
+<button class="follow">Follow</button>
+</div>
+
+</aside>
+
+</div>
+
+<script>
+
+document.querySelectorAll('.post').forEach(post => {
+
+    let liked = false;
+
+    let base = parseInt(
+        post.querySelector('.number').textContent.replace(',', '')
+    );
+
+    // LIKE
+    post.querySelector('.like').onclick = () => {
+
+        liked = !liked;
+
+        post.querySelector('.like').textContent =
+            liked ? '♥' : '♡';
+
+        post.querySelector('.like').classList.toggle(
+            'liked',
+            liked
+        );
+
+        post.querySelector('.number').textContent =
+            (base + (liked ? 1 : 0)).toLocaleString('en-US');
+
+    };
+
+    // FOCUS COMMENT
+    post.querySelector('.focus').onclick = () => {
+        post.querySelector('input').focus();
+    };
+
+    // ADD COMMENT
+    post.querySelector('form').onsubmit = event => {
+
+        event.preventDefault();
+
+        let input = post.querySelector('input');
+
+        let value = input.value.trim();
+
+        if (value) {
+
+            post.querySelector('.comments').textContent =
+                'You: ' + value;
+
+            input.value = '';
+
+        }
+
+    };
+
+});
+
+// FOLLOW BUTTON
+
+document.querySelectorAll('.follow').forEach(button => {
+
+    button.onclick = () => {
+
+        button.textContent =
+            button.textContent === 'Follow'
+            ? 'Following'
+            : 'Follow';
+
+    };
+
+});
+
+</script>
+
 </body>
 </html>
+
